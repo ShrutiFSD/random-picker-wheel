@@ -1,0 +1,437 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #101126;
+    --surface: #1b1c38;
+    --surface-light: #252648;
+    --text: #f7f7ff;
+    --muted: #a4a6c4;
+    --accent: #a78bfa;
+    --accent-light: #c4b5fd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 50% 0%, #30265e 0%, transparent 48%),
+        radial-gradient(ellipse at 100% 100%, #202b56 0%, transparent 40%),
+        var(--bg);
+}
+
+/* HEADER */
+
+.header {
+    height: 82px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    background: rgba(16,17,38,0.65);
+    backdrop-filter: blur(18px);
+}
+
+.header h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* THREE DOT MENU */
+
+.menu-container {
+    position: relative;
+}
+
+.menu-btn {
+    width: 45px;
+    height: 45px;
+    padding: 0;
+    border-radius: 13px;
+    color: white;
+    background: rgba(255,255,255,0.09);
+    font-size: 27px;
+}
+
+.menu-btn:hover {
+    background: rgba(255,255,255,0.17);
+    transform: none;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    width: 175px;
+    padding: 8px;
+    background: #252648;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    z-index: 30;
+}
+
+.dropdown-menu button {
+    width: 100%;
+    padding: 12px;
+    color: white;
+    background: transparent;
+    text-align: left;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.dropdown-menu button:hover {
+    background: rgba(167,139,250,0.18);
+    transform: none;
+}
+
+/* MAIN AREA */
+
+.container {
+    text-align: center;
+    padding: 55px 20px 70px;
+}
+
+.container h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(25px, 4vw, 36px);
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    margin-bottom: 10px;
+}
+
+.container h2::after {
+    content: " ";
+}
+
+.container h2 + .wheel-container {
+    margin-top: 40px;
+}
+
+/* WHEEL */
+
+.wheel-container {
+    position: relative;
+    width: 520px;
+    height: 520px;
+    margin: 40px auto;
+    filter: drop-shadow(0 22px 35px rgba(0,0,0,0.35));
+}
+
+.wheel {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 10px solid #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        0 0 0 8px rgba(255,255,255,0.07),
+        inset 0 0 15px rgba(0,0,0,0.2);
+    transition: transform 5s cubic-bezier(0.15, 0, 0.15, 1);
+}
+
+/* CENTER SPIN BUTTON */
+
+#wheel button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: white;
+    color: #252044;
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    z-index: 3;
+    border: 7px solid #e9e5ff;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+}
+
+#wheel button:hover {
+    transform: translate(-50%, -50%) scale(1.06);
+}
+
+/* POINTER */
+
+.pointer {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 19px solid transparent;
+    border-right: 19px solid transparent;
+    border-top: 38px solid #ffffff;
+    z-index: 5;
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.35));
+}
+
+/* WHEEL LABELS */
+
+.wheel-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 145px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transform-origin: center;
+    pointer-events: none;
+    z-index: 1;
+    text-shadow: 1px 2px 4px rgba(0,0,0,0.65);
+}
+
+/* MODALS */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(5,6,20,0.78);
+    backdrop-filter: blur(9px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 40;
+}
+
+.modal-content {
+    background: linear-gradient(145deg, #292a50, #1b1c38);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 35px;
+    border-radius: 22px;
+    text-align: center;
+    width: 90%;
+    max-width: 430px;
+    color: white;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.45);
+    animation: popup 0.25s ease;
+}
+
+@keyframes popup {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-content h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    margin-bottom: 22px;
+}
+
+.modal-content h1 {
+    margin-bottom: 25px;
+    color: var(--accent-light);
+    font-family: 'Outfit', sans-serif;
+    font-size: 32px;
+    overflow-wrap: anywhere;
+}
+
+/* TEXTAREA */
+
+textarea {
+    width: 100%;
+    height: 190px;
+    padding: 15px;
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 12px;
+    background: #14152d;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    resize: vertical;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(167,139,250,0.15);
+}
+
+textarea::placeholder {
+    color: #777997;
+}
+
+/* BUTTONS */
+
+button {
+    cursor: pointer;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+#updateBtn {
+    margin-top: 15px;
+    width: 100%;
+    background: linear-gradient(135deg, #9b7afa, #7655e9);
+    color: white;
+}
+
+#updateBtn:hover {
+    box-shadow: 0 7px 20px rgba(139,92,246,0.3);
+}
+
+#hideBtn {
+    background: #f05b83;
+    color: white;
+    margin: 5px;
+}
+
+#doneBtn,
+#closeHistoryBtn,
+#closeOptionsBtn {
+    background: rgba(255,255,255,0.12);
+    color: white;
+    margin: 5px;
+}
+
+#doneBtn:hover,
+#closeHistoryBtn:hover,
+#closeOptionsBtn:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* HISTORY */
+
+#historyList {
+    list-style: none;
+    margin: 20px 0;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+#historyList li {
+    padding: 13px;
+    margin-bottom: 7px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    font-size: 14px;
+    text-align: left;
+}
+
+/* HIDDEN */
+
+.hidden {
+    display: none !important;
+}
+
+/* CONFETTI */
+
+.confetti-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 50;
+}
+
+.confetti-piece {
+    position: absolute;
+    top: -20px;
+    width: 10px;
+    height: 15px;
+    border-radius: 2px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(900deg);
+        opacity: 0;
+    }
+}
+
+/* DISABLED BUTTONS */
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .header {
+        height: 70px;
+        padding: 0 18px;
+    }
+
+    .header h1 {
+        font-size: 21px;
+    }
+
+    .container {
+        padding: 40px 10px;
+    }
+
+    .wheel-container {
+        width: min(330px, 90vw);
+        height: min(330px, 90vw);
+    }
+
+    .wheel-label {
+        width: 95px;
+        height: 20px;
+        font-size: 9px;
+    }
+
+    .modal-content {
+        padding: 25px 20px;
+    }
+}
+
+@media (max-width: 350px) {
+    .wheel-container {
+        width: 270px;
+        height: 270px;
+    }
+}

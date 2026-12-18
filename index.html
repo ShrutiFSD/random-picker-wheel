@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Picker Wheel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <h1>Sushil's Game</h1>
+
+    <div class="menu-container">
+        <button id="menuBtn" class="menu-btn">⋮</button>
+
+        <div id="dropdownMenu" class="dropdown-menu hidden">
+            <button id="optionsMenuBtn">Your Options</button>
+            <button id="historyMenuBtn">History</button>
+        </div>
+    </div>
+</header>
+
+    <main class="container">
+
+        <h2>Let the wheel decide!</h2>
+
+        <!-- Wheel -->
+        <div class="wheel-container">
+            <div class="pointer"></div>
+            <div id="wheel" class="wheel">
+                <button id="spinBtn">SPIN</button>
+            </div>
+        </div>
+
+        <!-- Options -->
+        <div id="optionsModal" class="modal hidden">
+    <div class="modal-content">
+        <h2>Your Options</h2>
+
+        <textarea id="optionsInput" placeholder="Enter one option per line">React
+JavaScript
+Node.js
+Express.js
+HTML
+CSS
+Python
+Java
+C++
+DSA
+DBMS
+PostgreSQL
+MongoDB
+Git
+GitHub
+Docker
+AWS
+React Native
+TypeScript
+System Design
+Networking
+Operating Systems
+OOPs
+Computer Architecture</textarea>
+
+        <button id="updateBtn">Update Wheel</button>
+        <button id="closeOptionsBtn">Close</button>
+    </div>
+</div>
+
+    </main>
+
+    <!-- Result Popup -->
+    <div id="resultModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>🎉 Your Option Is :-</h2>
+            <h1 id="resultText"></h1>
+
+            <button id="hideBtn">Hide Choice</button>
+            <button id="doneBtn">Done</button>
+        </div>
+    </div>
+
+    <!-- History Popup -->
+    <div id="historyModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>🏆 Selection History</h2>
+            <ul id="historyList"></ul>
+            <button id="closeHistoryBtn">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    
+</body>
+</html>
